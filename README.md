@@ -19,6 +19,8 @@ Tựa game hành động roguelite 3D WebGL 2 chạy trực tiếp trên trình 
 - `hero-motion.js`: lớp thân pháp (đà nghiêng, xoắn vai–hông, quán tính) chạy trên khung xương nhân vật, không đổi sát thương hay thời điểm trúng đòn.
 - `touch-ipad.css`: bố trí nút cảm ứng cho iPad, ngang và dọc.
 - `design/seal.py`, `design/icons.py`: dựng ấn ký KOHR bằng Blender và xuất logo, biểu tượng.
+- `design/prologue.py`: dựng phim mở màn `assets/video/prologue.mp4`.
+- `functions/assets/video/`: hàm Cloudflare Pages trả video theo từng đoạn, bắt buộc để phát trên Safari/iPad.
 - `assets/fx/qi-swirl.webp`: kết xuất bằng Blender 5.3 (Cycles).
 - `game.23181368.js` gọi hai lớp trên qua `window.KohFX` và `window.KohMotion`.
 
