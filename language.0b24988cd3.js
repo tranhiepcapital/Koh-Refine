@@ -29,9 +29,9 @@ let active='zh-CN',modules={}
 const selected=()=>choice==='auto'?preferred():choice
 const labels={vi:'Tiếng Việt',en:'English','zh-CN':'简体中文'}
 const titles={
-  vi:'Koh Refine · Hệ sinh thái Koh',
-  en:'Koh Refine · Gate of Mists | Koh Ecosystem',
-  'zh-CN':'Koh Refine · 雾隐山门 | Koh Ecosystem'
+  vi:'Koh Refine',
+  en:'Koh Refine · Gate of Mists',
+  'zh-CN':'Koh Refine · 雾隐山门'
 }
 async function loadMod(lang){
   if(lang==='vi')return modules.vi??=await import('./vi.js')

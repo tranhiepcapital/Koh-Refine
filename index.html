@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <!--
-  Koh Refine · Hồng Hà Kiếm Lục | Hệ sinh thái Koh
+  Koh Refine · Hồng Hà Kiếm Lục
 -->
 <html lang="vi" class="overseas">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="author" content="Hệ sinh thái Koh">
+<meta name="author" content="Koh Refine">
 <!-- site-card -->
-<title>Koh Refine · Hệ sinh thái Koh</title>
+<title>Koh Refine</title>
 <meta name="description" content="Một tờ Lệnh Triệt Phòng trễ hẹn ba trăm năm, liệu bạn có thể tự tay trao tận nơi? Cầm kiếm, đao hay kích đạp tuyết nhập sơn, soi thủy kính chọn lối, lĩnh hội Đạo Quyết và nghênh chiến ba vị Trấn Thủ trong Koh Refine.">
 <meta name="theme-color" content="#0a121e">
 <meta name="application-name" content="Koh Refine">
@@ -26,16 +26,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Koh Refine">
 <meta property="og:url" content="https://koh-refine.pages.dev/">
-<meta property="og:title" content="Koh Refine · Hệ sinh thái Koh">
-<meta property="og:description" content="Một tờ Lệnh Triệt Phòng trễ hẹn ba trăm năm, liệu bạn có thể tự tay trao tận nơi? Cầm kiếm, đao hay kích đạp tuyết nhập sơn trong tựa game hành động roguelite 3D thuộc Hệ sinh thái Koh.">
+<meta property="og:title" content="Koh Refine">
+<meta property="og:description" content="Một tờ Lệnh Triệt Phòng trễ hẹn ba trăm năm, liệu bạn có thể tự tay trao tận nơi? Cầm kiếm, đao hay kích đạp tuyết nhập sơn trong tựa game hành động roguelite 3D.">
 <meta property="og:image" content="https://koh-refine.pages.dev/moon-gate.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Koh Refine — Kiếm khách áo trắng dưới ánh trăng, hướng về đỉnh núi mây mù">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Koh Refine · Hệ sinh thái Koh">
-<meta name="twitter:description" content="Tựa game hành động roguelite 3D tiên hiệp Việt hoá trọn vẹn thuộc Hệ sinh thái Koh.">
+<meta name="twitter:title" content="Koh Refine">
+<meta name="twitter:description" content="Tựa game hành động roguelite 3D tiên hiệp Việt hoá trọn vẹn.">
 <meta name="twitter:image" content="https://koh-refine.pages.dev/moon-gate.jpg">
 <meta name="twitter:image:alt" content="Koh Refine — Kiếm khách áo trắng dưới ánh trăng">
 <!-- /site-card -->
@@ -5230,6 +5230,18 @@ html.overseas body :is(#title,#folio,#hud,#crossing,#set,#pause,#sub,#foe,#banne
   color: rgba(201, 164, 92, 0.88);
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
 }
+.koh-wordmark .koh-token {
+  width: clamp(92px, 21cqh, 230px);
+  height: auto;
+  margin-bottom: 4px;
+  filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 26px rgba(255, 176, 84, 0.22));
+}
+#load .koh-wordmark .koh-token {
+  width: clamp(84px, 19vh, 190px);
+}
+@media (max-height: 480px) {
+  .koh-wordmark .koh-token { width: 64px; }
+}
 .koh-wordmark .koh-main {
   font-family: "Cinzel", "Noto Serif", Georgia, serif;
   font-weight: 700;
@@ -5265,6 +5277,8 @@ html.overseas body :is(#title,#folio,#hud,#crossing,#set,#pause,#sub,#foe,#banne
   opacity: 0.72;
 }
 </style>
+<link rel="stylesheet" href="combat-fx.css">
+<link rel="stylesheet" href="touch-ipad.css">
 </head>
 <body>
 <div id="hud">
@@ -5294,24 +5308,24 @@ html.overseas body :is(#title,#folio,#hud,#crossing,#set,#pause,#sub,#foe,#banne
 <div id="title">
   <div id="embers" aria-hidden="true"></div>
   <div class="home-inner">
-    <h1><span class="koh-wordmark" aria-label="Koh Refine"><span class="koh-crest">HỆ SINH THÁI KOH</span><span class="koh-main">KOH REFINE</span></span></h1>
+    <h1><span class="koh-wordmark" aria-label="Koh Refine"><img class="koh-token" src="assets/ui/kohr-seal.webp" width="512" height="512" alt="" decoding="async"><span class="koh-main">KOH REFINE</span></span></h1>
     <div class="home-mark"><em aria-hidden="true">Koh Refine</em><i></i><span></span>T H Ư Ơ N G &nbsp; N G Ô &nbsp; K I Ế M &nbsp; L Ụ C<span></span><i></i></div>
     <nav id="menu" aria-label="Sơn Môn"></nav>
   </div>
-  <div class="home-foot"><button id="listen" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l5-4v14l-5-4H2zM15 9q3 3 0 6M18 5q7 7 0 14"/></svg>开启配乐</button><span></span><a class="made" href="https://github.com/tranhiepcapital/Koh-Refine" target="_blank" rel="noopener">Hệ sinh thái Koh ↗</a></div>
+  <div class="home-foot"><button id="listen" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l5-4v14l-5-4H2zM15 9q3 3 0 6M18 5q7 7 0 14"/></svg>开启配乐</button><span></span><a class="made" style="display:none" href="https://github.com/tranhiepcapital/Koh-Refine" target="_blank" rel="noopener">Koh Refine ↗</a></div>
 </div>
 <section id="crossing" aria-label="山中去路" hidden></section>
 <section id="folio" aria-label="山中行卷" hidden></section>
 <button id="pause" aria-label="暂停并查看行装" hidden><i></i><i></i></button>
 <div id="unsaved" role="status" hidden></div>
-<a id="credit" href="https://github.com/tranhiepcapital/Koh-Refine" target="_blank" rel="noopener">Koh Refine · Hệ sinh thái Koh</a>
+<a id="credit" href="https://github.com/tranhiepcapital/Koh-Refine" target="_blank" rel="noopener">Koh Refine</a>
 <div id="fs">全屏</div>
 <div id="stick"><i></i></div>
-<div id="nogl">Trình duyệt trên thiết bị này chưa hỗ trợ WebGL 2 cần thiết cho trò chơi.<br>Vui lòng thử lại trên điện thoại hoặc máy tính đời mới hơn.<br><br>Koh Refine · Hệ sinh thái Koh</div>
+<div id="nogl">Trình duyệt trên thiết bị này chưa hỗ trợ WebGL 2 cần thiết cho trò chơi.<br>Vui lòng thử lại trên điện thoại hoặc máy tính đời mới hơn.<br><br>Koh Refine</div>
 <div id="load">
   <div class="pass-mist" aria-hidden="true"></div>
   <div class="pass-ink">
-    <div class="koh-wordmark pass-sign" aria-label="Koh Refine"><span class="koh-crest">HỆ SINH THÁI KOH</span><span class="koh-main">KOH REFINE</span></div>
+    <div class="koh-wordmark pass-sign" aria-label="Koh Refine"><img class="koh-token" src="assets/ui/kohr-seal.webp" width="512" height="512" alt="" decoding="async"><span class="koh-main">KOH REFINE</span></div>
     <div class="pass-sword" aria-hidden="true">
       <svg class="hilt" viewBox="0 0 93 40" fill="none" stroke="currentColor" stroke-width="1.1">
         <path fill="currentColor" stroke="none" d="M0 20 12 15 17 19 12 25ZM18 18H63V22H18ZM64 20 73 15 82 20 73 25Z"/>
@@ -5328,6 +5342,8 @@ html.overseas body :is(#title,#folio,#hud,#crossing,#set,#pause,#sub,#foe,#banne
 </div>
 <div id="passage" role="status" aria-label="入山"><i></i></div>
 <script type="module" src="language.0b24988cd3.js"></script>
+<script type="module" src="combat-fx.js"></script>
+<script type="module" src="hero-motion.js"></script>
 <script type="module" src="game.23181368.js"></script>
 </body>
 </html>

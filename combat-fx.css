@@ -1,0 +1,47 @@
+/* Koh Refine — chiến đấu hiệu ứng */
+#kfx,#kfx .kfx-edge{position:absolute;inset:0;pointer-events:none}
+#kfx .kfx-edge{opacity:0;--c:#ffcf70}
+#kfx .kfx-edge[data-kind=jade]{--c:#7fe8c8}
+#kfx .kfx-edge[data-kind=bolt]{--c:#8db8ff}
+#kfx .kfx-edge[data-kind=blood]{--c:#a51f1688}
+#kfx .kfx-edge{background:radial-gradient(ellipse at center,transparent 56%,color-mix(in srgb,var(--c) 44%,transparent) 112%)}
+#kfx .kfx-edge.on{animation:kfx-edge .52s ease-out}
+@keyframes kfx-edge{0%{opacity:0}14%{opacity:.85}100%{opacity:0}}
+
+#kfx .kfx-combo{position:absolute;right:calc(3.2% + var(--sar,0px));top:31%;display:grid;justify-items:end;opacity:0;translate:14px 0;
+  transition:opacity .22s,translate .22s;color:#f4e6c8;--c:#cfe0dc}
+#kfx .kfx-combo.on{opacity:1;translate:0 0}
+#kfx .kfx-combo[data-rank="1"]{--c:#8fe3cc}
+#kfx .kfx-combo[data-rank="2"]{--c:#8fc0ff}
+#kfx .kfx-combo[data-rank="3"]{--c:#c5a8ff}
+#kfx .kfx-combo[data-rank="4"]{--c:#ffd27a}
+#kfx .kfx-combo[data-rank="5"]{--c:#ff9468}
+html body #hud #kfx .kfx-combo b{font:italic 700 clamp(34px,7.4cqh,72px)/.95 Georgia,serif;letter-spacing:0;color:var(--c);transform-origin:100% 60%;
+  text-shadow:0 2px 3px #06090c,0 0 18px color-mix(in srgb,var(--c) 55%,transparent)}
+html body #hud #kfx .kfx-combo span{margin-top:7px;font:500 clamp(12px,1.95cqh,18px)/1.5 Georgia,var(--kai);letter-spacing:.06em;white-space:nowrap;text-shadow:0 1px 3px #000,0 0 6px #000}
+html body #hud #kfx .kfx-combo i{display:block;width:100%;height:2px;margin-top:3px;background:linear-gradient(270deg,var(--c),transparent);transform-origin:100% 50%}
+#kfx .bump{animation:kfx-bump .17s ease-out}
+#kfx .drain{animation:kfx-drain 2.6s linear forwards}
+@keyframes kfx-bump{from{transform:scale(1.34)}to{transform:none}}
+@keyframes kfx-drain{to{transform:scaleX(0)}}
+
+html body #hud #kfx .kfx-caption{position:absolute;left:0;right:0;top:21%;text-align:center;opacity:0;white-space:nowrap;
+  font:600 clamp(26px,6.4cqh,64px)/1.3 Georgia,var(--kai);letter-spacing:.1em;color:#ffe9b8;
+  text-shadow:0 2px 4px #0a0704,0 0 22px #d9902f99}
+html body #hud #kfx .kfx-caption[data-kind=broken]{color:#ffc58f;text-shadow:0 2px 4px #0a0704,0 0 24px #d3492899}
+#kfx .kfx-caption.on{animation:kfx-title 1.35s cubic-bezier(.16,.8,.3,1)}
+#kfx .kfx-caption.calm.on{animation-name:kfx-fade}
+@keyframes kfx-title{0%{opacity:0;transform:scale(1.5);filter:blur(7px)}16%{opacity:1;transform:none;filter:none}72%{opacity:1;transform:scale(1.02)}100%{opacity:0;transform:scale(1.06);filter:blur(3px)}}
+@keyframes kfx-fade{0%,100%{opacity:0}16%,72%{opacity:1}}
+
+/* Damage numbers: label and figure, tinted by source. */
+#popups b em{font-style:normal;font-size:.72em;margin-right:.28em;opacity:.92}
+#popups b.k-fire{color:#ffb070}
+#popups b.k-cast,#popups b.k-proc{color:#a9cdff}
+#popups b.k-side{color:#a6ecd5}
+#popups b.k-ult{color:#ffe08c;font-size:21px}
+#popups b.heavy{font-size:21px}
+#popups b.crit{font-size:27px;font-weight:700;color:#ffd35c;text-shadow:0 1px 4px #000,0 0 14px #ff8a2bcc;animation:kfx-crit .78s ease-out both}
+@keyframes kfx-crit{0%{opacity:0;transform:translate(-50%,0) scale(2.1)}13%{opacity:1;transform:translate(-50%,-10px) scale(.94)}24%{transform:translate(-50%,-14px) scale(1.06)}70%{opacity:1;transform:translate(-50%,-30px)}100%{opacity:0;transform:translate(-50%,-62px)}}
+@media (max-width:700px),(max-height:430px){#kfx .kfx-combo{top:24%}}
+@media (prefers-reduced-motion:reduce){#kfx .kfx-edge.on,#kfx .bump{animation:none}#popups b.crit{animation-name:hit-tag}}
